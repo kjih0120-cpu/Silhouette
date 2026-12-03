@@ -14,26 +14,27 @@ import com.app.silhouette.interceptors.JwtChannelInterceptor;
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
-    private final JwtChannelInterceptor jci;
+	private final JwtChannelInterceptor jci;
 
-    public WebSocketConfig(JwtChannelInterceptor jci) {
-        this.jci = jci;
-    }
+	public WebSocketConfig(JwtChannelInterceptor jci) {
+		this.jci = jci;
+	}
 
-    @Override
-    public void configureMessageBroker(MessageBrokerRegistry registry) {
-        registry.setApplicationDestinationPrefixes("/pub");
-        registry.enableSimpleBroker("/sub");
-    }
+	@Override
+	public void configureMessageBroker(MessageBrokerRegistry registry) {
+		registry.setApplicationDestinationPrefixes("/pub");
+		registry.enableSimpleBroker("/sub");
+	}
 
-    @Override
-    public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/chat", "/blind", "/live")
-                .setAllowedOriginPatterns("http://localhost:5173", "http://localhost", "http://127.0.0.1:5173");
-    }
+	@Override
+	public void registerStompEndpoints(StompEndpointRegistry registry) {
+		registry.addEndpoint("/chat", "/blind", "/live").setAllowedOriginPatterns("https://dev2.silhouette.love",
+				"https://silhouette-6c293.web.app", "https://silhouette-6c293.firebaseapp.com", "http://localhost",
+				"http://localhost:5173", "http://127.0.0.1:5173");
+	}
 
-    @Override
-    public void configureClientInboundChannel(ChannelRegistration registration) {
-        registration.interceptors(jci);
-    }
+	@Override
+	public void configureClientInboundChannel(ChannelRegistration registration) {
+		registration.interceptors(jci);
+	}
 }

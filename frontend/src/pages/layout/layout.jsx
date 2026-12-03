@@ -10,6 +10,7 @@ import FloatingDock from '../../components/FloatingDock/FloatingDock';
 import Footer from '../../components/Footer/Footer';
 import globalToast from '../../utils/toast';
 
+
 // 기본 프로필 아바타 이미지 (SVG - 실루엣 홈 테마 잉크 & 허니 골드)
 const DEFAULT_AVATAR =
   'data:image/svg+xml;utf8,' +
@@ -188,15 +189,12 @@ function Layout() {
     };
   }, [token, refreshNotifications]);
 
-  useEffect(() => {
+   useEffect(() => {
     if (!token || !memberSeq) return undefined;
 
-    const wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
-    const wsHost = window.location.hostname || 'localhost';
-    const wsPort = window.location.port === '5173'
-      ? ':80'
-      : (window.location.port ? `:${window.location.port}` : '');
-    const brokerURL = `${wsProtocol}://${wsHost}${wsPort}/chat`;
+        const brokerURL = window.location.port === '5173'
+      ? `ws://${window.location.hostname || 'localhost'}:80/chat`
+      : 'wss://dev2.silhouette.love/chat';
 
     const client = new StompClient({
       brokerURL,

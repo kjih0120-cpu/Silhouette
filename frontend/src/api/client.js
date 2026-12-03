@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const Client = axios.create({
-    baseURL: "http://localhost"
+    baseURL: "https://dev2.silhouette.love"
+    //"http://localhost"
 });
 
 Client.interceptors.request.use((config) => {
